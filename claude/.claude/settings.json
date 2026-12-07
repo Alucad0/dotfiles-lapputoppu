@@ -10,5 +10,5 @@
     "clangd-lsp@claude-plugins-official": true
   },
   "theme": "dark",
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": true
 }
