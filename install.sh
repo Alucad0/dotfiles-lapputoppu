@@ -26,6 +26,15 @@ done
 
 PACKAGES=("${ARGS[@]:-${ALL_PACKAGES[@]}}")
 
+# Per-machine overrides: hosts/$(hostname)/ is a package like any other, but
+# always linked last, so a file both it and a shared package provide ends up
+# pointing at the host's copy — even when relinking one package explicitly.
+# Only the machine whose hostname it names picks it up — see hosts/README.md.
+HOST_PKG="hosts/$(uname -n)"
+if [ -d "$REPO/$HOST_PKG" ] && [[ " ${PACKAGES[*]} " != *" $HOST_PKG "* ]]; then
+    PACKAGES+=("$HOST_PKG")
+fi
+
 # Every mutating command goes through this, so --dry-run is one code path.
 run() {
     if (( DRY_RUN )); then

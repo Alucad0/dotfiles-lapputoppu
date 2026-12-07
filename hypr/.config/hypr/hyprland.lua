@@ -449,3 +449,22 @@ hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 -- External screens just extend on plug-in (catch-all monitor rule above);
 -- mirroring is applied via the waybar screenshare icon instead, which also
 -- drops the panel to 16:9 so the mirror isn't pillarboxed/flickering.
+
+
+---------------------------------
+---- PER-MACHINE OVERRIDES ----
+---------------------------------
+
+-- ~/.config/hypr/host.lua is linked from hosts/<hostname>/ in the dotfiles
+-- repo (see hosts/README.md there) and runs last, so it can re-declare
+-- monitors, keybinds or hl.config values for this machine only. Hardware
+-- that identifies itself (a desc:-matched monitor rule) doesn't need this;
+-- it's for everything keyed on nothing but which laptop this is.
+do
+    local host = os.getenv("HOME") .. "/.config/hypr/host.lua"
+    local f = io.open(host, "r")
+    if f then
+        f:close()
+        dofile(host)
+    end
+end

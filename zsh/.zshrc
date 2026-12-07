@@ -47,3 +47,7 @@ alias ccstatusline="bun $HOME/.cache/.bun/bin/ccstatusline"
 # state machines). `debug:disable_logs` doesn't gate those - they come from
 # aquamarine's own logger - so filter them out when reading instead.
 alias hyprlog="grep -vE 'DEBUG from aquamarine' \"\$(ls -t /run/user/\$UID/hypr/*/hyprland.log | head -1)\""
+
+# Per-machine overrides — linked from hosts/<hostname>/ in the dotfiles repo,
+# see hosts/README.md there.
+[[ ! -f ~/.config/zsh/host.zsh ]] || source ~/.config/zsh/host.zsh

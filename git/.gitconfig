@@ -20,3 +20,7 @@
 [credential "https://gits-15.sys.kth.se"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
+[include]
+	# Per-machine overrides - linked from hosts/<hostname>/ in the dotfiles
+	# repo (see hosts/README.md); git skips the include when the file is absent
+	path = ~/.gitconfig.host
