@@ -1,0 +1,26 @@
+# Red · darker — a dark theme, only the undertone differs from the others.
+# Catppuccin Mocha's neutrals re-hued to 345° (rose red), with the
+# background layers (surface*/base/mantle/crust) 20% darker than Mocha.
+#
+# Read by ~/.local/bin/theme (bash), hyprland.lua (Lua) and
+# cpu-cores-dropdown.py (via the generated css). Keep it KEY=VALUE, one per
+# line, colours as 6-digit hex without '#'. Wallpapers for this theme live
+# in ~/Pictures/Wallpaper/red/.
+label="Red · darker"
+
+# accent: hyprland active border, wofi border + selection, waybar theme icon
+accent=f38ba8
+
+# neutrals — text down to the darkest background
+text=f4cdd7
+subtext1=debac3
+subtext0=c8a6ae
+overlay2=b2939b
+overlay1=9c7f86
+overlay0=866c72
+surface2=5a464b
+surface1=48373b
+surface0=36272b
+base=25181b
+mantle=1e1316
+crust=160e10

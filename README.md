@@ -43,18 +43,31 @@ Exception: `sddm/` and `reflector/` hold system config (files under `/etc` and
 `/usr/share`), so `install.sh` refuses to symlink them — install them
 manually, see below.
 
+`hosts/<hostname>/` is a package too, linked only on the machine it names and
+always last, so its files shadow the shared ones — that's where per-machine
+differences go (font sizes for one panel, machine-only keybinds). Several
+shared configs also read an optional `host.*` file so a host dir can override
+a few lines instead of a whole file — see [hosts/README.md](hosts/README.md).
+
 Configs use `$HOME` rather than absolute paths wherever the consumer runs them
 through a shell, so nothing here is tied to this username.
 
 ## Themes
 
-Two themes, both dark — they differ in undertone and accent, never in
+Six themes, all dark — they differ in undertone and accent, never in
 brightness of the UI:
 
 | Theme | UI | Wallpapers (`~/Pictures/Wallpaper/<theme>/`) |
 |---|---|---|
-| `green` — Green · brighter | Mocha neutrals re-hued to forest green, green accent | admiration, deer, night, sunrise, sunset, walking |
-| `blue` — Blue · darker | Mocha neutrals re-hued to navy and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob |
+| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking |
+| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob |
+| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | *(none yet)* |
+| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | *(none yet)* |
+| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | *(none yet)* |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | *(none yet)* |
+
+The four new ones are skeletons: full palettes, empty wallpaper folders.
+Switching to one keeps the current wallpaper until its folder has images.
 
 A theme is `themes/.config/themes/<name>.theme` (a palette) plus the
 wallpaper folder of the same name. Switching:
@@ -87,10 +100,12 @@ GTK theme (fixed Catppuccin Mocha green — switching it live would mean
 restarting GTK apps), and the SDDM greeter, which just shows the current
 wallpaper.
 
-**Adding a theme**: copy a `.theme` file, change the colours, and create
-`~/Pictures/Wallpaper/<name>/`. **Adding a wallpaper**: put it in a theme's
-folder, then `./add-wallpaper.sh ~/Pictures/Wallpaper/<theme>/foo.jpg` to move
-it into the repo.
+**Adding a theme**: copy a `.theme` file, change the colours (the palettes are
+Mocha's neutrals converted to HSL, hue replaced, lightness optionally scaled
+on the background layers, converted back), and create
+`pictures/Pictures/Wallpaper/<name>/`. **Adding a wallpaper**: put it in a
+theme's folder, then `./add-wallpaper.sh ~/Pictures/Wallpaper/<theme>/foo.jpg`
+to move it into the repo.
 
 ## Install (new machine)
 

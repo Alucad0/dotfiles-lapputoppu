@@ -1,0 +1,26 @@
+# Yellow · brighter — a dark theme, only the undertone differs from the others.
+# Catppuccin Mocha's neutrals re-hued to 50° (golden yellow), same
+# lightness as Mocha. Goes with bright, warm wallpapers.
+#
+# Read by ~/.local/bin/theme (bash), hyprland.lua (Lua) and
+# cpu-cores-dropdown.py (via the generated css). Keep it KEY=VALUE, one per
+# line, colours as 6-digit hex without '#'. Wallpapers for this theme live
+# in ~/Pictures/Wallpaper/yellow/.
+label="Yellow · brighter"
+
+# accent: hyprland active border, wofi border + selection, waybar theme icon
+accent=f9e2af
+
+# neutrals — text down to the darkest background
+text=f4eecd
+subtext1=ded8ba
+subtext0=c8c2a6
+overlay2=b2ad93
+overlay1=9c977f
+overlay0=86826c
+surface2=706c58
+surface1=5a5645
+surface0=444131
+base=2e2b1e
+mantle=252318
+crust=1b1911

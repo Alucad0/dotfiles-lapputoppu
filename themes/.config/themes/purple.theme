@@ -1,0 +1,26 @@
+# Purple · dim — a dark theme, only the undertone differs from the others.
+# Catppuccin Mocha's neutrals re-hued to 267° (mauve), with the
+# background layers (surface*/base/mantle/crust) 10% darker than Mocha.
+#
+# Read by ~/.local/bin/theme (bash), hyprland.lua (Lua) and
+# cpu-cores-dropdown.py (via the generated css). Keep it KEY=VALUE, one per
+# line, colours as 6-digit hex without '#'. Wallpapers for this theme live
+# in ~/Pictures/Wallpaper/purple/.
+label="Purple · dim"
+
+# accent: hyprland active border, wofi border + selection, waybar theme icon
+accent=cba6f7
+
+# neutrals — text down to the darkest background
+text=dfcdf4
+subtext1=cabade
+subtext0=b5a6c8
+overlay2=a193b2
+overlay1=8c7f9c
+overlay0=786c86
+surface2=594f65
+surface1=473e51
+surface0=342c3d
+base=211b29
+mantle=1b1621
+crust=130f18

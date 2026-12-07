@@ -1,0 +1,26 @@
+# Teal · brighter — a dark theme, only the undertone differs from the others.
+# Catppuccin Mocha's neutrals re-hued to 170° (sea green), same
+# lightness as Mocha.
+#
+# Read by ~/.local/bin/theme (bash), hyprland.lua (Lua) and
+# cpu-cores-dropdown.py (via the generated css). Keep it KEY=VALUE, one per
+# line, colours as 6-digit hex without '#'. Wallpapers for this theme live
+# in ~/Pictures/Wallpaper/teal/.
+label="Teal · brighter"
+
+# accent: hyprland active border, wofi border + selection, waybar theme icon
+accent=94e2d5
+
+# neutrals — text down to the darkest background
+text=cdf4ee
+subtext1=baded8
+subtext0=a6c8c2
+overlay2=93b2ad
+overlay1=7f9c97
+overlay0=6c8682
+surface2=58706c
+surface1=455a56
+surface0=314441
+base=1e2e2b
+mantle=182523
+crust=111b19
