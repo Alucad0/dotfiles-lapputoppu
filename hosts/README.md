@@ -10,11 +10,26 @@ it is never linked.
 
 ```
 hosts/
-  lapputoppu/           # linked only where `uname -n` = lapputoppu
+  _1080p-laptop/        # leading _ = inert: no hostname matches it (see below)
     .config/kitty/host.conf
-  <other-laptop>/       # create it there, named after its hostname
-    .config/kitty/host.conf
+  <hostname>/           # linked only where `uname -n` prints <hostname>
+    ...
 ```
+
+The shared files carry **lapputoppu's** values as the baseline; the 1080p
+laptop's retune (kitty 11.0, waybar 13px, GTK font, VS Code zoom, battery
+thresholds 35/25/15 — from commit `07ffafb`) is staged in `_1080p-laptop/`,
+which no hostname matches. **On that laptop, once:**
+
+```sh
+git pull && git mv hosts/_1080p-laptop "hosts/$(uname -n)" && ./install.sh
+# then commit the rename
+```
+
+Until then a pull there shows the baseline sizes. Note its waybar
+`config.jsonc`/`style.css` and VS Code `settings.json` are whole-file
+shadows: shared edits to those files won't reach that machine until the
+host copies are updated too (or trimmed down to the hook-file style).
 
 Two ways to override, finest first:
 
