@@ -59,15 +59,15 @@ brightness of the UI:
 
 | Theme | UI | Wallpapers (`~/Pictures/Wallpaper/<theme>/`) |
 |---|---|---|
-| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking |
-| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob |
-| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | *(none yet)* |
-| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | *(none yet)* |
-| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | *(none yet)* |
-| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | *(none yet)* |
+| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking, 3, 5, sniper |
+| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob, 2, balcony, deer, HxH, mountain, ao-ashi |
+| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | 2 (1), 4, 6, fallout, skyline, sunflowers, SxF, waterfall |
+| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | 7, cloud, space |
+| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | skeleton |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, luffy, mushrooms, noon, sunset, van |
 
-The four new ones are skeletons: full palettes, empty wallpaper folders.
-Switching to one keeps the current wallpaper until its folder has images.
+Every theme's folder now has wallpapers. Switching to a theme whose folder
+is ever emptied keeps the current wallpaper until it has images again.
 
 A theme is `themes/.config/themes/<name>.theme` (a palette) plus the
 wallpaper folder of the same name. Switching:
@@ -104,8 +104,8 @@ wallpaper.
 Mocha's neutrals converted to HSL, hue replaced, lightness optionally scaled
 on the background layers, converted back), and create
 `pictures/Pictures/Wallpaper/<name>/`. **Adding a wallpaper**: put it in a
-theme's folder, then `./add-wallpaper.sh ~/Pictures/Wallpaper/<theme>/foo.jpg`
-to move it into the repo.
+theme's folder under `pictures/Pictures/Wallpaper/`, commit, and re-run
+`./install.sh` so it is linked into `~/Pictures/Wallpaper/<theme>/`.
 
 ## Install (new machine)
 
@@ -148,10 +148,6 @@ and `-n`.
 Editing a linked file edits the repo copy: `git diff` in the repo shows your
 uncommitted tweaks, `git pull` updates both machines. That includes the prompt —
 `p10k configure` rewrites `~/.p10k.zsh`, which is `zsh/.p10k.zsh` here.
-
-`./add-wallpaper.sh ~/Pictures/Wallpaper/<theme>/foo.jpg` promotes a new
-wallpaper into the `pictures` package and links it back, so hyprpaper and the
-cycler keep seeing it.
 
 When a repo file is moved or renamed, `install.sh` also removes the links it
 left dangling (only symlinks that point into this repo).
