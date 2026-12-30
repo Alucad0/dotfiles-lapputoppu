@@ -59,15 +59,18 @@ brightness of the UI:
 
 | Theme | UI | Wallpapers (`~/Pictures/Wallpaper/<theme>/`) |
 |---|---|---|
-| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking, 3, 5, sniper |
-| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob, 2, balcony, deer, HxH, mountain, ao-ashi |
-| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | 2 (1), 4, 6, fallout, skyline, sunflowers, SxF, waterfall |
-| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | 7, cloud, space |
-| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | skeleton |
-| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, luffy, mushrooms, noon, sunset, van |
+| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking |
+| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob |
+| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | *(none yet)* |
+| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | *(none yet)* |
+| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | *(none yet)* |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | *(none yet)* |
 
-Every theme's folder now has wallpapers. Switching to a theme whose folder
-is ever emptied keeps the current wallpaper until it has images again.
+The four new ones are skeletons: full palettes, empty wallpaper folders.
+Switching to one keeps the current wallpaper until its folder has images.
+Candidate wallpapers that aren't assigned to a theme yet live in
+`pictures/Pictures/Wallpaper/maybe/`; the cycler and the picker ignore it,
+so move an image into a theme's folder when it has earned its place.
 
 A theme is `themes/.config/themes/<name>.theme` (a palette) plus the
 wallpaper folder of the same name. Switching:
@@ -104,8 +107,9 @@ wallpaper.
 Mocha's neutrals converted to HSL, hue replaced, lightness optionally scaled
 on the background layers, converted back), and create
 `pictures/Pictures/Wallpaper/<name>/`. **Adding a wallpaper**: put it in a
-theme's folder under `pictures/Pictures/Wallpaper/`, commit, and re-run
-`./install.sh` so it is linked into `~/Pictures/Wallpaper/<theme>/`.
+theme's folder under `pictures/Pictures/Wallpaper/` (or in `maybe/` while
+undecided), commit, and re-run `./install.sh` so it is linked into
+`~/Pictures/Wallpaper/`.
 
 ## Install (new machine)
 
