@@ -59,15 +59,13 @@ brightness of the UI:
 
 | Theme | UI | Wallpapers (`~/Pictures/Wallpaper/<theme>/`) |
 |---|---|---|
-| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, deer, night, sunrise, sunset, walking |
-| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | berserk, climber, galaxygirl, red_string, spongebob |
-| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | *(none yet)* |
-| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | *(none yet)* |
-| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | *(none yet)* |
-| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | *(none yet)* |
+| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | 5, 7, admiration, bluebell_forest, deep_forest_deer, deer, forest_path, forest_travellers, mushrooms, overgrown_beach, overgrown_spiral, walking, waterfall_deer |
+| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | ashito_hana_victory, ashito_kneeling, astronaut, balcony, berserk, cairn_climber, climber, HxH, mountain, night_deer, shooting_star, spongebob, yani_neko_code |
+| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | 4, 6, fallout, golden_forest, night, noon, orange_clouds, skyline, sniper, space, sunflowers, sunrise, sunset, SxF, waterfall |
+| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | 3, cloud, deep_forest, galaxygirl, overgrown_tower, sunflower_cloud, train_crossing |
+| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | ashito_sunset, forest_crash_site, glowing_cloud, makima_bar, pink_clouds, pink_flower_geese, red_string, skeleton, van |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, 2 (1), frieren_blackhole, luffy, musashi_eclipse, new_york_balance, red_car_camping, red_forest, red_sea_fish, snow_fox, sunset_portrait |
 
-The four new ones are skeletons: full palettes, empty wallpaper folders.
-Switching to one keeps the current wallpaper until its folder has images.
 Candidate wallpapers that aren't assigned to a theme yet live in
 `pictures/Pictures/Wallpaper/maybe/`; the cycler and the picker ignore it,
 so move an image into a theme's folder when it has earned its place.
