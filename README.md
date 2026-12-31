@@ -64,7 +64,7 @@ brightness of the UI:
 | `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | 4, 6, fallout, golden_forest, night, noon, orange_clouds, skyline, sniper, space, sunflowers, sunrise, sunset, SxF, waterfall |
 | `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | 3, cloud, deep_forest, galaxygirl, overgrown_tower, sunflower_cloud, train_crossing |
 | `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | ashito_sunset, forest_crash_site, glowing_cloud, makima_bar, pink_clouds, pink_flower_geese, red_string, skeleton, van |
-| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, 2 (1), frieren_blackhole, luffy, musashi_eclipse, new_york_balance, red_car_camping, red_forest, red_sea_fish, snow_fox, sunset_portrait |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, 2 (1), frieren_blackhole, luffy, musashi_eclipse, new_york_balance, red_car_camping, red_forest, red_planet_peak, red_sea_fish, snow_fox, sunset_portrait |
 
 Candidate wallpapers that aren't assigned to a theme yet live in
 `pictures/Pictures/Wallpaper/maybe/`; the cycler and the picker ignore it,
