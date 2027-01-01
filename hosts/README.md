@@ -10,28 +10,31 @@ it is never linked.
 
 ```
 hosts/
-  _1080p-laptop/        # leading _ = inert: no hostname matches it (see below)
+  deadtop/              # linked only where `uname -n` prints deadtop
     .config/kitty/host.conf
-  <hostname>/           # linked only where `uname -n` prints <hostname>
     ...
+  _<name>/              # leading _ = inert: staged, no hostname matches it
 ```
 
-The shared files carry **lapputoppu's** values as the baseline; the 1080p
-laptop's retune (kitty 11.0, waybar 13px, GTK font, VS Code zoom, battery
-thresholds 35/25/15 — from commit `07ffafb`) is staged in `_1080p-laptop/`,
-which no hostname matches. **On that laptop, once:**
+The shared files carry **lapputoppu's** values as the baseline. `deadtop/`
+(the 1080p laptop) holds its retune: kitty font 12.0, waybar fonts 14px and
+battery thresholds 35/25/15, GTK font, VS Code zoom. It started life staged
+as `_1080p-laptop/` (`07ffafb`) and was activated by renaming (`bcbf98f`) —
+that is the recipe for any new machine: build its overrides in
+`hosts/_<name>/` from wherever, then on the new machine, once:
 
 ```sh
-git pull && git mv hosts/_1080p-laptop "hosts/$(uname -n)" && ./install.sh
+git pull && git mv "hosts/_<name>" "hosts/$(uname -n)" && ./install.sh
 # then commit the rename
 ```
 
-Until then a pull there shows the baseline sizes. Note its waybar
-`config.jsonc`/`style.css` and VS Code `settings.json` are whole-file
-shadows: shared edits to those files won't reach that machine until the
-host copies are updated too (or trimmed down to the hook-file style).
+Mind that deadtop's waybar `config.jsonc`, VS Code `settings.json` and GTK
+`settings.ini` are whole-file shadows: a shared edit to those files won't
+reach deadtop until its host copy gets the same edit (or is trimmed down to
+the hook-file style). `git diff --no-index <shared> <host copy>` shows how
+far they've drifted.
 
-Two ways to override, finest first:
+Three ways to override, finest first:
 
 1. **Hook files** — the shared configs end by reading an optional host file,
    so a host dir only carries the handful of lines that differ:
@@ -43,10 +46,18 @@ Two ways to override, finest first:
    | git | `.gitconfig.host` | `.gitconfig` (`[include]`, skipped if absent) |
    | Hyprland | `.config/hypr/host.lua` | `hyprland.lua` (`dofile` if present, runs last so it can re-declare anything) |
 
-2. **Whole-file override** — for formats with no include mechanism (GTK's
-   `settings.ini`, VS Code's `settings.json`, waybar css): put the complete
-   file at the same path under `hosts/<hostname>/` and it shadows the shared
-   one on that machine only.
+2. **Dedicated split file** — where the format can include but a host file
+   can't override (waybar css: GTK css has no variables, and `@import` must
+   precede the rules, so a shared rule would beat an imported host one): the
+   divergent values live *only* in a small file of their own — baseline copy
+   in the shared package, shadowed whole by a host copy. So far just waybar
+   font sizes: `.config/waybar/fonts.css`, `@import`ed by `style.css`.
+
+3. **Whole-file override** — for formats with no include mechanism at all
+   (GTK's `settings.ini`, VS Code's `settings.json`) or whose include can't
+   express host-beats-shared (waybar `config.jsonc`: duplicate keys resolve
+   including-file-first): put the complete file at the same path under
+   `hosts/<hostname>/` and it shadows the shared one on that machine only.
 
 Prefer neither when the hardware can identify itself: a monitor rule matched
 by `desc:` (see `hyprland.lua`) is inert on the machine that lacks the panel

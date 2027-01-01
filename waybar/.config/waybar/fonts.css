@@ -1,0 +1,17 @@
+/* Shared baseline (lapputoppu's panel). A machine needing other sizes ships
+   its own copy under hosts/<hostname>/ — install.sh links that one instead.
+   Font sizes only, so a host copy never shadows anything else. */
+
+* {
+    font-size: 10px;
+}
+
+#custom-archlogo {
+    font-size: 15px;
+}
+
+#custom-spotify-prev,
+#custom-spotify-toggle,
+#custom-spotify-next {
+    font-size: 13px;
+}

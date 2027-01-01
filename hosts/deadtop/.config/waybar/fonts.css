@@ -1,0 +1,15 @@
+/* deadtop's 1080p panel: bigger type than the shared baseline (10/15/13). */
+
+* {
+    font-size: 14px;
+}
+
+#custom-archlogo {
+    font-size: 19px;
+}
+
+#custom-spotify-prev,
+#custom-spotify-toggle,
+#custom-spotify-next {
+    font-size: 17px;
+}
