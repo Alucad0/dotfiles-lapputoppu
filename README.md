@@ -59,12 +59,12 @@ brightness of the UI:
 
 | Theme | UI | Wallpapers (`~/Pictures/Wallpaper/<theme>/`) |
 |---|---|---|
-| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | 5, 7, admiration, astronaut_giant_trees, bluebell_forest, deep_forest_deer, deer, forest_path, forest_travellers, mushrooms, overgrown_beach, overgrown_dome, overgrown_spiral, pink_cloud_towers, walking, waterfall_building, waterfall_deer |
-| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | ashito_hana_victory, ashito_kneeling, astronaut, balcony, berserk, black_hole_cliff, cairn_climber, climber, eclipse_field, glowing_sea, HxH, mountain, night_deer, shooting_star, spongebob, violin_above_earth, yani_neko_code |
-| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | 4, 6, autumn_cable_cars, autumn_road, fallout, golden_forest, lava_cave, mountain_travellers, night, noon, orange_clouds, skyline, sniper, space, sunflowers, sunken_autumn_city, sunrise, sunset, SxF, waterfall |
-| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | 3, big_moon, cloud, deep_forest, flooded_highway, galaxygirl, glowing_cave, overgrown_tower, sunflower_cloud, train_crossing |
-| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | ashito_sunset, crescent_city, forest_crash_site, galaxy_window, glowing_cloud, glowing_spirit, makima_bar, palm_moon, pink_clouds, pink_flower_geese, pink_sky_hiker, red_string, river_friends, skeleton, van |
-| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | 1, 2 (1), burning_black_hole, burning_sky_city, frieren_blackhole, luffy, musashi_eclipse, new_york_balance, red_car_camping, red_forest, red_planet_peak, sky_fish, snow_fox, sunset_portrait |
+| `green` — Green · brighter | Mocha neutrals re-hued to forest green (140°), green accent | admiration, astro_trees, bluebell_forest, deer, flower_nap, forest_folk, forest_path, forest_stream, giraffe_falls, mushrooms, mystic_deer, overgrown_beach, overgrown_dome, pink_ruins, spiral_ruins, walking, waterfall_deer |
+| `blue` — Blue · darker | Mocha neutrals re-hued to navy (215°) and 20% darker, blue accent | ashito_hana, ashito_kneeling, astronaut, balcony, berserk, black_hole, cairn_climber, climber, earth_violin, eclipse_field, glowing_sea, gon_killua, mountain, night_deer, shooting_star, spongebob, yani_neko_code |
+| `yellow` — Yellow · brighter | re-hued to golden yellow (50°), yellow accent | autumn_road, autumn_ruins, cable_cars, fallout, fellowship, firefly_field, golden_forest, hazmat_supper, lava_cave, night, noon, orange_clouds, skyline, sniper, space, spy_family, sunflowers, sunrise, sunset, waterfall |
+| `teal` — Teal · brighter | re-hued to sea green (170°), teal accent | big_moon, cloud, deep_forest, flooded_highway, galaxygirl, glowing_cave, overgrown_tower, poppy_hill, sunflower_cloud, train_crossing |
+| `purple` — Purple · dim | re-hued to mauve (267°) and 10% darker, mauve accent | ashito_sunset, crescent_city, galaxy_window, geese_pond, glowing_cloud, glowing_spirit, makima_bar, palm_moon, pink_clouds, pink_sky_hiker, red_string, river_friends, skeleton, tie_crash, van |
+| `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | ashito_hands, eva_rubble, frieren, gargantua, luffy, musashi_eclipse, nyc_balance, red_car_camping, red_forest, red_planet_peak, rooftop_dusk, sky_fish, snow_fox, sunset_portrait |
 
 Candidate wallpapers that aren't assigned to a theme yet live in
 `pictures/Pictures/Wallpaper/maybe/`; the cycler and the picker ignore it,
