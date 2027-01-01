@@ -48,6 +48,34 @@ alias ccstatusline="bun $HOME/.cache/.bun/bin/ccstatusline"
 # aquamarine's own logger - so filter them out when reading instead.
 alias hyprlog="grep -vE 'DEBUG from aquamarine' \"\$(ls -t /run/user/\$UID/hypr/*/hyprland.log | head -1)\""
 
+# --- CTF session capture -------------------------------------------------
+# ctf-nc <host> <port> [extra nc args]
+# Records the ENTIRE session (server output + your input) to a timestamped
+# log in ~/ctf/, via script(1). Example: ctf-nc mud.djul.se 1116
+ctf-nc() {
+  if (( $# < 2 )); then
+    print -u2 "usage: ctf-nc <host> <port> [nc args...]   e.g. ctf-nc mud.djul.se 1116"
+    return 1
+  fi
+  local dir="$HOME/ctf"; mkdir -p "$dir"
+  local tag="${1}-${2}"; tag="${tag//[^A-Za-z0-9._-]/_}"
+  local log="$dir/${tag}-$(date +%Y%m%d-%H%M%S).log"
+  print -P "%F{green}▶ capturing to:%f $log"
+  script -q -c "nc $*" "$log"
+  print -P "%F{green}■ saved:%f $log"
+  print -P "  clean copy: %F{cyan}ctf-clean $log%f"
+}
+
+# Strip ANSI/control codes from a capture into a .clean.log alongside it.
+ctf-clean() {
+  [[ -f "$1" ]] || { print -u2 "ctf-clean: no such file: $1"; return 1; }
+  local out="${1%.log}.clean.log"
+  sed -E 's/\x1b\[[0-9;?]*[a-zA-Z]//g; s/\x1b[()][AB0]//g; s/\r//g' "$1" \
+    | grep -vE '^(Script started on|Script done on|Shell cwd was reset)' > "$out"
+  print -P "%F{green}■ cleaned:%f $out"
+}
+# -------------------------------------------------------------------------
+
 # Per-machine overrides — linked from hosts/<hostname>/ in the dotfiles repo,
 # see hosts/README.md there.
 [[ ! -f ~/.config/zsh/host.zsh ]] || source ~/.config/zsh/host.zsh
