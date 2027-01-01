@@ -27,12 +27,13 @@
         "modules": ["custom/archlogo", "hyprland/workspaces"]
     },
     // VPN island — always visible: the script prints the connected country
-    // when a tunnel is up and a dimmed "[VPN]" otherwise
+    // when a tunnel is up and a dimmed "[VPN]" otherwise. Continuous exec:
+    // the script follows `nmcli monitor` events instead of being polled
     "custom/vpn": {
         "exec": "$HOME/.config/waybar/scripts/vpn.sh",
         "return-type": "json",
         "format": "<span size='12000' rise='-2000'>󰦝</span> {}",
-        "interval": 5,
+        "restart-interval": 5,
         // focus the Proton VPN window, or launch the app if it has none
         "on-click": "$HOME/.config/waybar/scripts/vpn.sh click"
     },
@@ -70,13 +71,16 @@
         "tooltip": false,
         "on-click": "wofi --show drun"
     },
-    // Spotify controller — modules emit nothing when Spotify is closed,
-    // so the whole group hides. Signal 8 forces an instant refresh on click.
+    // Spotify controller — event-driven: each module is one continuous
+    // spotify.sh exec that follows MPRIS events, so track changes and the
+    // modules' own clicks update instantly with zero polling. The script
+    // emits {"text":""} while Spotify is closed, which hides the whole
+    // group via hide-empty-text.
     "custom/spotify": {
         "exec": "$HOME/.config/waybar/scripts/spotify.sh info",
         "return-type": "json",
-        "interval": 2,
-        "signal": 8,
+        "hide-empty-text": true,
+        "restart-interval": 5,
         "max-length": 45,
         // hop to the workspace spotify lives on
         "on-click": "hyprctl dispatch 'hl.dsp.focus({ window = \"class:^(Spotify)$\" })'"
@@ -84,26 +88,26 @@
     "custom/spotify-prev": {
         "exec": "$HOME/.config/waybar/scripts/spotify.sh prev",
         "return-type": "json",
-        "interval": 2,
-        "signal": 8,
+        "hide-empty-text": true,
+        "restart-interval": 5,
         "tooltip": false,
-        "on-click": "playerctl -p spotify previous && pkill -RTMIN+8 waybar"
+        "on-click": "playerctl -p spotify previous"
     },
     "custom/spotify-toggle": {
         "exec": "$HOME/.config/waybar/scripts/spotify.sh toggle",
         "return-type": "json",
-        "interval": 2,
-        "signal": 8,
+        "hide-empty-text": true,
+        "restart-interval": 5,
         "tooltip": false,
-        "on-click": "playerctl -p spotify play-pause && pkill -RTMIN+8 waybar"
+        "on-click": "playerctl -p spotify play-pause"
     },
     "custom/spotify-next": {
         "exec": "$HOME/.config/waybar/scripts/spotify.sh next",
         "return-type": "json",
-        "interval": 2,
-        "signal": 8,
+        "hide-empty-text": true,
+        "restart-interval": 5,
         "tooltip": false,
-        "on-click": "playerctl -p spotify next && pkill -RTMIN+8 waybar"
+        "on-click": "playerctl -p spotify next"
     },
     "cpu": {
         "format": "<span size='12000' rise='-2000'></span> {usage}%",
@@ -160,13 +164,14 @@
         "on-click-right": "blueman-manager"
     }, 
     // Wifi via network.sh (nmcli) instead of the builtin module, so airplane
-    // mode (rfkill) gets its own icon and "airplane mode" text. Signal 7 is
-    // sent by airplane-mode.sh for an instant flip.
+    // mode (rfkill) gets its own icon and "airplane mode" text. Continuous
+    // exec following `nmcli monitor` events instead of a 3s poll; signal 7
+    // (sent by airplane-mode.sh) is forwarded to the script for an instant flip.
     "custom/network": {
         "exec": "$HOME/.config/waybar/scripts/network.sh",
         "return-type": "json",
-        "interval": 3,
         "signal": 7,
+        "restart-interval": 5,
         "format": "{icon}{text}",
         "format-icons": {
             "airplane": "<span size='12000' rise='-2000'>󰀝</span> ",
@@ -207,7 +212,8 @@
         "format-alt": "<span size='12000' rise='-2000'>{icon}</span> {time}",
         "format-full": "<span size='12000' rise='-2000'>{icon}</span> {capacity}%",
         "format-icons": ["", "", "", "", ""],
-        "interval": 1
+        // sysfs battery readings barely move; once a minute is plenty
+        "interval": 60
     },
     "clock#date": {
         "format": "<span size='12000' rise='-2000' foreground='#eba0ac'></span> {:%Y-%m-%d}",

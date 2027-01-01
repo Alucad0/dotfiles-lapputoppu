@@ -3,6 +3,11 @@
 # network module so airplane mode (rfkill, toggled by hypr's
 # airplane-mode.sh) gets its own state instead of looking like a plain
 # disconnect. The alt field picks the icon in config.jsonc.
+# Runs as a continuous exec: prints the state once, then again on every
+# NetworkManager event (one long-lived `nmcli monitor` child instead of a
+# 3s poll). NM tracks rfkill, so the airplane toggle arrives as an event
+# too; RTMIN+7 from airplane-mode.sh (waybar forwards it here) and a 30s
+# read timeout both force a re-check as well.
 set -uo pipefail
 
 json() { # text alt tooltip   (alt doubles as the css class)
@@ -12,18 +17,34 @@ json() { # text alt tooltip   (alt doubles as the css class)
         "$t" "$2" "$2" "$tip"
 }
 
-# any wifi block counts: the airplane key soft-blocks via firmware, and a
-# hard block (some firmwares use one) can't be cleared from software anyway
-if rfkill list wifi 2>/dev/null | grep -q 'blocked: yes'; then
-    json "airplane mode" airplane "Radios off — the airplane key or right-click turns them back on"
-    exit 0
-fi
+state() {
+    # any wifi block counts: the airplane key soft-blocks via firmware, and a
+    # hard block (some firmwares use one) can't be cleared from software anyway
+    if rfkill list wifi 2>/dev/null | grep -q 'blocked: yes'; then
+        json "airplane mode" airplane "Radios off — the airplane key or right-click turns them back on"
+        return
+    fi
 
-line="$(nmcli -t -f ACTIVE,SIGNAL,SSID dev wifi 2>/dev/null | grep '^yes:' | head -n1)"
-if [ -z "$line" ]; then
-    json "Disconnected" disconnected "No wifi connection"
-    exit 0
-fi
-IFS=: read -r _ signal ssid <<< "$line"
-level=$(( ${signal:-0} / 20 )); (( level > 4 )) && level=4
-json "$ssid" "wifi-$level" "Signal strength: ${signal}%"
+    local row line=""
+    while IFS= read -r row; do
+        case "$row" in yes:*) line=$row; break ;; esac
+    done < <(nmcli -t -f ACTIVE,SIGNAL,SSID dev wifi 2>/dev/null)
+
+    if [ -z "$line" ]; then
+        json "Disconnected" disconnected "No wifi connection"
+        return
+    fi
+    local _f signal ssid
+    IFS=: read -r _f signal ssid <<< "$line"
+    local level=$(( ${signal:-0} / 20 ))
+    (( level > 4 )) && level=4
+    json "$ssid" "wifi-$level" "Signal strength: ${signal}%"
+}
+
+trap ':' RTMIN+7   # interrupts the read below -> instant re-check
+state
+while :; do
+    read -r -t 30 _ || { rc=$?; (( rc > 128 )) || break; }
+    while read -r -t 0.3 _; do :; done   # coalesce event bursts
+    state
+done < <(nmcli monitor 2>/dev/null)
