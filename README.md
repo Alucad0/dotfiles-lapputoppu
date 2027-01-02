@@ -67,7 +67,9 @@ brightness of the UI:
 | `red` — Red · darker | re-hued to rose red (345°) and 20% darker, red accent | ashito_hands, eva_rubble, frieren, gargantua, luffy, musashi_eclipse, nyc_balance, red_car_camping, red_forest, red_planet_peak, rooftop_dusk, sky_fish, snow_fox, sunset_portrait |
 
 Candidate wallpapers that aren't assigned to a theme yet live in
-`pictures/Pictures/Wallpaper/maybe/`; the cycler and the picker ignore it,
+`pictures/Pictures/Wallpaper/idea/`; rejected ones go to `archived/`
+(`wallpaper-review` walks every wallpaper and sorts keep/archive). The
+cycler and the picker ignore both — only theme-named folders count —
 so move an image into a theme's folder when it has earned its place.
 
 A theme is `themes/.config/themes/<name>.theme` (a palette) plus the
@@ -105,7 +107,7 @@ wallpaper.
 Mocha's neutrals converted to HSL, hue replaced, lightness optionally scaled
 on the background layers, converted back), and create
 `pictures/Pictures/Wallpaper/<name>/`. **Adding a wallpaper**: put it in a
-theme's folder under `pictures/Pictures/Wallpaper/` (or in `maybe/` while
+theme's folder under `pictures/Pictures/Wallpaper/` (or in `idea/` while
 undecided), commit, and re-run `./install.sh` so it is linked into
 `~/Pictures/Wallpaper/`.
 

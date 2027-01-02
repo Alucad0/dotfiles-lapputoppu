@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Review wallpapers on the real desktop: each image is applied live via
+# `theme`, switching the whole theme to the image's own, so you see exactly
+# how it would look. Run it in a small or floating kitty.
+#
+#   wallpaper-review            review wallpapers not yet reviewed
+#                               (theme folders only — idea/ is skipped)
+#   wallpaper-review kept       re-review everything previously kept
+#   wallpaper-review archived   walk the archive: [r]estore moves an image
+#                               back to the theme folder it came from
+#   wallpaper-review reset      forget all review progress
+#
+# Keys: [k]eep  [a]rchive (→ archived/<folder>_<name>)  [u]ndo last archive
+#       [r]estore (archived mode)  [q]uit
+# Progress of the default mode is in ~/.cache/wallpaper-review.done, so
+# quitting and rerunning resumes; kept/archived modes always walk their
+# whole set. On exit the starting theme + wallpaper come back, and the live
+# symlinks are relinked if anything moved.
+set -uo pipefail
+
+REPO="$HOME/progChamp/dotfiles-lapputoppu"
+W="$REPO/pictures/Pictures/Wallpaper"
+LIVE="$HOME/Pictures/Wallpaper"
+ARCHIVE="$W/archived"
+DONE="$HOME/.cache/wallpaper-review.done"
+THEME="$HOME/.local/bin/theme"
+
+mode="${1:-new}"
+case "$mode" in
+    reset) rm -f "$DONE"; echo "progress reset"; exit 0 ;;
+    new|kept|archived) ;;
+    *) sed -n '2,19p' "$0" | sed 's/^# \?//'; exit 1 ;;
+esac
+mkdir -p "$ARCHIVE"; touch "$DONE"
+
+start_theme="$("$THEME")"
+start_wall=""
+[ -r "$HOME/.local/state/theme/wallpaper" ] && read -r start_wall < "$HOME/.local/state/theme/wallpaper"
+
+themed_files() { # every reviewable image in the theme folders (no idea/)
+    find "$W" -mindepth 2 -maxdepth 2 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) \
+        -not -path "$ARCHIVE/*" -not -path "$W/idea/*" | sort
+}
+
+files=()
+case "$mode" in
+    new)      while IFS= read -r f; do grep -qxF "${f#"$W/"}" "$DONE" || files+=("$f"); done < <(themed_files) ;;
+    kept)     while IFS= read -r f; do grep -qxF "${f#"$W/"}" "$DONE" && files+=("$f"); done < <(themed_files) ;;
+    archived) mapfile -t files < <(find "$ARCHIVE" -maxdepth 1 -type f \
+                  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) | sort) ;;
+esac
+(( ${#files[@]} )) || { echo "nothing to review in mode '$mode'"; exit 0; }
+
+total=${#files[@]} seen=0 kept=0 moved=0
+last_src="" last_dst=""
+
+show() { # apply image as live wallpaper, switching theme when needed
+    local img=$1 want=$2
+    if [ -n "$want" ] && [ "$want" != "$("$THEME")" ] && [ -f "$HOME/.config/themes/$want.theme" ]; then
+        "$THEME" set "$want" >/dev/null 2>&1
+    fi
+    "$THEME" wallpaper "$img" >/dev/null 2>&1
+}
+
+finish() {
+    echo
+    if [ -n "$start_wall" ] && [ -f "$start_wall" ]; then
+        "$THEME" wallpaper "$start_wall" >/dev/null 2>&1
+    else
+        "$THEME" set "$start_theme" >/dev/null 2>&1
+    fi
+    echo "reviewed this run: $((kept + moved))  (left in place $kept, moved $moved)"
+    if (( moved > 0 )); then
+        "$REPO/install.sh" pictures >/dev/null
+        echo "live symlinks relinked — remember to commit & push"
+    fi
+}
+
+for img in "${files[@]}"; do
+    seen=$((seen+1))
+    if [ "$mode" = archived ]; then
+        name="$(basename "$img")"
+        origin="${name%%_*}"                       # archived as <folder>_<name>
+        rest="${name#*_}"
+        show "$img" "$origin"
+        printf '\n[%d/%d] %s  —  [r]estore to %s/ / [k]eep archived / [q]uit ' \
+            "$seen" "$total" "$name" "$origin"
+        while IFS= read -rsn1 key; do
+            case "$key" in
+                r|R) mkdir -p "$W/$origin"
+                     mv -n "$img" "$W/$origin/$rest"
+                     grep -qxF "$origin/$rest" "$DONE" || echo "$origin/$rest" >>"$DONE"
+                     moved=$((moved+1)); printf 'restored'; break ;;
+                k|K) kept=$((kept+1)); printf 'kept archived'; break ;;
+                q|Q) finish; exit 0 ;;
+            esac
+        done
+        continue
+    fi
+
+    rel="${img#"$W/"}"
+    if [ -e "$LIVE/$rel" ]; then show "$LIVE/$rel" ""; else show "$img" ""; fi
+    printf '\n[%d/%d] %s  —  [k]eep / [a]rchive / [u]ndo / [q]uit ' "$seen" "$total" "$rel"
+    while IFS= read -rsn1 key; do
+        case "$key" in
+            k|K) grep -qxF "$rel" "$DONE" || echo "$rel" >>"$DONE"
+                 kept=$((kept+1)); printf 'kept'; break ;;
+            a|A) dst="$ARCHIVE/${rel//\//_}"
+                 mv -n "$img" "$dst"
+                 grep -qxF "$rel" "$DONE" || echo "$rel" >>"$DONE"
+                 last_src="$img" last_dst="$dst"
+                 moved=$((moved+1)); printf 'archived'; break ;;
+            u|U) if [ -n "$last_dst" ] && [ -e "$last_dst" ]; then
+                     mv -n "$last_dst" "$last_src"
+                     grep -vxF "${last_src#"$W/"}" "$DONE" >"$DONE.tmp" && mv "$DONE.tmp" "$DONE"
+                     moved=$((moved-1))
+                     last_src="" last_dst=""
+                     printf 'restored (reappears in default mode)  [k/a/q] '
+                 fi ;;
+            q|Q) finish; exit 0 ;;
+        esac
+    done
+done
+finish
