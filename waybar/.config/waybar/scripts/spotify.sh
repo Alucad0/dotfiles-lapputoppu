@@ -14,6 +14,16 @@ set -uo pipefail
 
 mode="${1:-info}"
 
+# Take over from a previous instance of this module: waybar's SIGUSR2 reload
+# (sent by `theme` on every theme switch) spawns new execs without killing
+# the old ones, so without this every switch would leak processes.
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/waybar-spotify-$mode.pid"
+if read -r old <"$pidfile" 2>/dev/null && [ "$old" != "$$" ]; then
+    pkill -TERM -P "$old" 2>/dev/null
+    kill -TERM "$old" 2>/dev/null
+fi
+echo $$ >"$pidfile"
+
 # JSON-escape backslashes and quotes (markup_escape only covers pango)
 jesc() { local s=${1//\\/\\\\}; printf '%s' "${s//\"/\\\"}"; }
 

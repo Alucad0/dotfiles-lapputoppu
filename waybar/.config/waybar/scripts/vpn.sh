@@ -24,6 +24,17 @@ if [ "${1:-}" = "click" ]; then
     exit 0
 fi
 
+# Take over from a previous instance (not for click mode, which exits above):
+# waybar's SIGUSR2 reload (sent by `theme` on every theme switch) spawns new
+# execs without killing the old ones, so without this every switch would
+# leak a bash + nmcli pair.
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/waybar-vpn.pid"
+if read -r old <"$pidfile" 2>/dev/null && [ "$old" != "$$" ]; then
+    pkill -TERM -P "$old" 2>/dev/null
+    kill -TERM "$old" 2>/dev/null
+fi
+echo $$ >"$pidfile"
+
 country_name() { # ISO 3166 alpha-2 code -> country name (falls back to the code)
     local code=${1^^} name=""
     [ -r /usr/share/zoneinfo/iso3166.tab ] &&

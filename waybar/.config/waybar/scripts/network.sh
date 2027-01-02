@@ -10,6 +10,16 @@
 # read timeout both force a re-check as well.
 set -uo pipefail
 
+# Take over from a previous instance: waybar's SIGUSR2 reload (sent by
+# `theme` on every theme switch) spawns new execs without killing the old
+# ones, so without this every switch would leak a bash + nmcli pair.
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/waybar-network.pid"
+if read -r old <"$pidfile" 2>/dev/null && [ "$old" != "$$" ]; then
+    pkill -TERM -P "$old" 2>/dev/null
+    kill -TERM "$old" 2>/dev/null
+fi
+echo $$ >"$pidfile"
+
 json() { # text alt tooltip   (alt doubles as the css class)
     local t=${1//\\/\\\\}; t=${t//\"/\\\"}
     local tip=${3//\\/\\\\}; tip=${tip//\"/\\\"}

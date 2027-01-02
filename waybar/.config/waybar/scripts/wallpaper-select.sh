@@ -27,7 +27,7 @@ done
 choice=$(for i in "${!images[@]}"; do
         printf 'img:%s:text:%s\n' "${images[i]}" "${labels[i]}"
     done | wofi --dmenu --allow-images --define image_size=110 \
-        --columns 4 --width 640 --height 480 --prompt "wallpaper — $("$THEME" label)" \
+        --columns 2 --width 740 --height 480 --prompt "wallpaper — $("$THEME" label)" \
         --insensitive --hide-scroll --cache-file /dev/null)
 [ -n "$choice" ] || exit 0
 
